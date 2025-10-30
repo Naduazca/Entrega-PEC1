@@ -1,0 +1,215 @@
+@use "sass:color";
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+
+/*---------Object styles header------------ */
+
+.flex {
+    display: flex;
+}
+
+.flex--between {
+    justify-content: space-between;
+}
+
+.flex--center {
+    align-items: center;
+}
+
+.container--margin {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.block {
+    display: block;
+}
+
+.header__item {
+    list-style: none;
+    @include text-style($font-family-primary, $font-weight-regular, $font-style-italic, 1rem, 1.6, $color-dark);
+}
+
+.header__item:hover {
+    text-decoration: underline;
+}
+
+.header__link {
+    color: #000000;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+
+/*---------------- Object styles hero-------------- */
+
+.hero {
+    position: relative;
+    width: 100%;
+    justify-content: end;
+    color: #222;
+    background-image: url("../../assets/images/paris1.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero::before {
+    /*  overlay rosa del diseño */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(223, 108, 108, 0.25);
+    pointer-events: none;
+}
+
+.hero__content {
+    position: relative;
+    padding: 2rem;
+    max-width: 40%;
+    width: 100%;
+}
+
+.hero__title {
+    font-family: $font-title;
+    font-weight: $font-weight-regular;
+    margin: 0;
+    color: #111;
+    font-size: 6rem;
+    line-height: 0.6;
+}
+
+.hero__subtitle {
+    font-family: $font-family-primary;
+    font-weight: $font-weight-regular;
+    font-style: $font-style-italic;
+    margin-top: 10px;
+    color: #222;
+    text-align: end;
+    line-height: 0.9;
+}
+
+/* ----------Object styles intro-------------*/
+.intro {
+    margin-left: 15%;
+    margin-right: 15%;
+    margin-top: 3%;
+}
+
+.intro__text {
+    font-style: $font-style-normal;
+}
+
+/* ----------objects styles itinerario ----------------*/
+.itinerario {
+    margin-left: 15%;
+    margin-right: 15%;
+    margin-top: 3%;
+}
+
+.itinerario__title {
+    font-style: $font-style-italic;
+}
+
+.itinerario__image {
+    opacity: 0.85;
+    border: 0.5rem solid $color-accent;
+}
+
+.itinerario__row--image-left .itinerario__image,
+.itinerario__row--image-right {
+    object-fit: cover;
+}
+
+.itinerario__row--column {
+    flex-direction: column;
+    margin-bottom: 5%;
+}
+
+.itinerario__rights {
+    text-align: end;
+    font-style: $font-style-italic;
+    font-size: smaller;
+}
+
+/*-----------object styles footer mobile & tablet ---------------*/
+@media screen and (max-width: $bp-large) {
+    .footer {
+        padding: 2rem 0;
+        background-color: $color-accent;
+        color: #000000;
+        flex-direction: column;
+
+        .footer__top {
+            width: 100%;
+            justify-content: center;
+            padding-bottom: 3%;
+        }
+
+        .footer__title {
+            margin: 0;
+            text-align: center;
+            font-family: $font-family-primary;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .footer__brand {
+            flex-direction: column;
+            text-align: center;
+            gap: 1rem;
+        }
+
+        .footer__logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .footer__description {
+            font-size: 0.9rem;
+            max-width: 600px;
+            margin: 0 5%;
+        }
+
+        .footer__bottom {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+    }
+}
+
+/*-----------object styles footer desktop ---------------*/
+.footer {
+    padding: 2rem 0;
+    background-color: $color-accent;
+    color: #000000;
+    flex-direction: column;
+
+    .footer__top {
+        width: 100%;
+        justify-content: center;
+        padding-bottom: 3%;
+    }
+
+    .footer__title {
+        margin: 0;
+        text-align: center;
+        font-family: $font-family-primary;
+        letter-spacing: 1px;
+    }
+
+    .footer__brand {
+        gap: 1rem;
+    }
+
+    .footer__logo {
+        object-fit: contain;
+    }
+
+    .footer__bottom {
+        text-align: center;
+    }
+}
